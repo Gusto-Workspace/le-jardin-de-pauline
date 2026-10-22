@@ -14,7 +14,7 @@ export default function DrinksPage() {
   const heroVisualReveal = useScrollReveal({ delay: 160, threshold: 0.05 });
   const drinks = getDrinkSections(restaurantContext.restaurantData);
   const wines = getWineSections(restaurantContext.restaurantData);
-  return <><SeoHead title="Les boissons · Le Jardin de Pauline" description="Thés, cafés, boissons fraîches et vins au Jardin de Pauline." path="/boissons" /><SiteShell>
+  return <><SeoHead title="Les boissons · Le Jardin de Pauline" description="Thés, cafés, boissons fraîches et vins au Jardin de Pauline." path="/drinks" /><SiteShell>
     <section className="carte-hero boissons-hero">
       <div className="carte-hero__plate" aria-hidden="true">
         <Image src="/img/boissons/hero-verre.webp" alt="" fill sizes="(max-width: 800px) 54vw, 380px" />
@@ -27,7 +27,7 @@ export default function DrinksPage() {
           <p className="carte-hero__description home-hero__lead">Du thé fumant au jus de fruits bien frais, chaque pause a sa boisson. Il ne reste qu’à choisir la vôtre.</p>
           <div className="home-actions">
             <Link className="btn" href="/reservation">Réserver une table <span>↗</span></Link>
-            <Link className="btn home-secondary-btn" href="/carte-menus">Découvrir la carte <span>→</span></Link>
+            <Link className="btn home-secondary-btn" href="/menus">Découvrir la carte <span>→</span></Link>
           </div>
         </div>
         <div ref={heroVisualReveal.ref} style={heroVisualReveal.style} className={`carte-hero__visual home-hero__visual carte-hero__visual--animated boissons-hero__visual ${heroVisualReveal.className}`} role="img" aria-label="Collage de boissons fraîches et gourmandes">
@@ -50,7 +50,7 @@ export default function DrinksPage() {
         {wines.length ? <WineSection sections={wines} delay={Math.min(drinks.length * 80, 240)} /> : null}
       </div>
     </ApiState>
-    <Reveal as="section" className="invite boissons-invite" threshold={0.2}><p className="eyebrow">La pause n’est pas finie</p><h2>Une douceur <em>avec ça ?</em></h2><p>Les pâtisseries maison n’attendent que votre tasse de thé.</p><Link className="btn" href="/carte-menus">Découvrir <span>↗</span></Link></Reveal>
+    <Reveal as="section" className="invite boissons-invite" threshold={0.2}><p className="eyebrow">La pause n’est pas finie</p><h2>Une douceur <em>avec ça ?</em></h2><p>Les pâtisseries maison n’attendent que votre tasse de thé.</p><Link className="btn" href="/menus">Découvrir <span>↗</span></Link></Reveal>
   </SiteShell></>;
 }
 

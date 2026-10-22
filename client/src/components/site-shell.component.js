@@ -9,8 +9,8 @@ import { hasVisibleNews } from "@/utils/news";
 
 const baseLinks = [
   ["Accueil", "/"],
-  ["Carte & menus", "/carte-menus"],
-  ["Boissons", "/boissons"],
+  ["Carte & menus", "/menus"],
+  ["Boissons", "/drinks"],
   ["Contact", "/contact"],
 ];
 let hasResolvedInitialNewsCheck = false;

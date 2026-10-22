@@ -30,8 +30,8 @@ export function buildAbsoluteUrl(baseUrl, path = "") {
 export function getSeoRouteEntries(baseUrl) {
   return [
     { path: "/", priority: "1.0", changefreq: "weekly" },
-    { path: "/carte-menus", priority: "0.9", changefreq: "weekly" },
-    { path: "/boissons", priority: "0.8", changefreq: "weekly" },
+    { path: "/menus", priority: "0.9", changefreq: "weekly" },
+    { path: "/drinks", priority: "0.8", changefreq: "weekly" },
     { path: "/reservation", priority: "0.9", changefreq: "weekly" },
     { path: "/contact", priority: "0.8", changefreq: "monthly" },
     { path: "/news", priority: "0.7", changefreq: "weekly" },
@@ -121,7 +121,7 @@ export function buildSeoSchemas({ baseUrl, title, description, canonicalUrl, ima
       name: DEFAULT_SITE_NAME, url: baseUrl, image: imageUrl,
       logo: buildAbsoluteUrl(baseUrl, DEFAULT_LOGO_IMAGE),
       servesCuisine: ["Salon de thé", "Cuisine française", "Brunch", "Pâtisseries maison"],
-      acceptsReservations: true, menu: buildAbsoluteUrl(baseUrl, "/carte-menus"),
+      acceptsReservations: true, menu: buildAbsoluteUrl(baseUrl, "/menus"),
       telephone: phone, email, address, openingHoursSpecification: getOpeningHours(restaurant?.opening_hours),
       hasMap: addressQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressQuery)}` : undefined,
       currenciesAccepted: "EUR", sameAs: socialLinks, mainEntityOfPage: canonicalUrl,

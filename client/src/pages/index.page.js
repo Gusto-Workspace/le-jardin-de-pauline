@@ -48,7 +48,7 @@ function HomeHero() {
           <p className="home-hero__lead">Au détour d’un passage, une cour fleurie, des douceurs maison et le plaisir de prendre le temps.</p>
           <div className="home-actions">
             <Link className="btn" href="/reservation">Réserver une table <span>↗</span></Link>
-            <Link className="btn home-secondary-btn" href="/carte-menus">Découvrir la carte <span>→</span></Link>
+            <Link className="btn home-secondary-btn" href="/menus">Découvrir la carte <span>→</span></Link>
           </div>
         </div>
         <div {...revealProps(visual)} className={`home-hero__visual ${visual.className}`}>
@@ -122,9 +122,9 @@ function HomeMoments() {
           <p className="home-moments__intro">Trois façons de se régaler au jardin, au fil de la journée.</p>
         </div>
         <div ref={moments.ref} className={`home-moments__grid${moments.open ? " is-open" : ""}`}>
-          <HomeMoment number="01" label="Déjeuner" title="Frais, simple, gourmand." image="/img/home/lunch.webp" href="/carte-menus#dejeuner">Des produits frais, de saison, inspirés et faits maison, à savourer dans notre cour ou en salle.</HomeMoment>
-          <HomeMoment number="02" label="Le brunch" title="Le goût du brunch." image="/img/home/brunch.webp" href="/carte-menus#menus">Un brunch généreux et gourmand, à savourer chaque jour.</HomeMoment>
-          <HomeMoment number="03" label="L’heure du goûter" title="Encore un peu de douceur." image="/img/home/tea.webp" href="/boissons">Thés d’exception, boissons maison et pâtisseries artisanales pour une pause tout en douceur.</HomeMoment>
+          <HomeMoment number="01" label="Déjeuner" title="Frais, simple, gourmand." image="/img/home/lunch.webp" href="/menus#dejeuner">Des produits frais, de saison, inspirés et faits maison, à savourer dans notre cour ou en salle.</HomeMoment>
+          <HomeMoment number="02" label="Le brunch" title="Le goût du brunch." image="/img/home/brunch.webp" href="/menus#menus">Un brunch généreux et gourmand, à savourer chaque jour.</HomeMoment>
+          <HomeMoment number="03" label="L’heure du goûter" title="Encore un peu de douceur." image="/img/home/tea.webp" href="/drinks">Thés d’exception, boissons maison et pâtisseries artisanales pour une pause tout en douceur.</HomeMoment>
         </div>
       </div>
     </section>
@@ -291,7 +291,7 @@ function HomeCraft() {
           <h2><TitleLine>Fait ici.</TitleLine><TitleLine delay={90}>Mangé ici.</TitleLine></h2>
           <p className="home-craft__tagline">Pâtisser. Dresser. Partager.</p>
           <p>Des pâtisseries maison, des produits de qualité et beaucoup d’amour dans chaque assiette. Une cuisine sincère, gourmande et de saison, à déguster sur place ou à emporter.</p>
-          <Link className="btn" href="/carte-menus">Découvrir la carte <span>↗</span></Link>
+          <Link className="btn" href="/menus">Découvrir la carte <span>↗</span></Link>
         </div>
         <div {...revealProps(collage)} className={`home-craft__collage ${collage.className}`}>
           <div className="home-craft__main home-image-frame"><Image src="/img/home/craft-main.webp" alt="Dessert maison aux agrumes et romarin" fill sizes="(max-width: 800px) 78vw, 32vw" /></div>
@@ -412,7 +412,7 @@ function HomeDrinks() {
         <p className="eyebrow">Le coffee shop</p>
         <h2><TitleLine>Une pause,</TitleLine><TitleLine as="em" delay={90}>à boire aussi.</TitleLine></h2>
         <p>Un café pour commencer la journée, un latte pour s’accorder une pause, un thé pour prolonger le plaisir. Les boissons du Jardin accompagnent chaque instant gourmand, du matin au goûter.</p>
-        <Link className="text-link" href="/boissons">Découvrir nos boissons <span>↗</span></Link>
+        <Link className="text-link" href="/drinks">Découvrir nos boissons <span>↗</span></Link>
       </div>
       <div ref={collage} className="home-drinks__collage">
         <div className="home-drinks__pink home-image-frame"><Image src="/img/home/drink-milk.jpg" alt="Boisson au lait maison servie dans un grand verre strié" fill sizes="(max-width: 800px) 62vw, 25vw" /></div>

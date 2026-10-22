@@ -67,7 +67,7 @@ export default function MenusPage() {
 
   return (
     <>
-      <SeoHead title="Carte & menus · Le Jardin de Pauline" description="Découvrez les assiettes, suggestions et formules du Jardin de Pauline à Montauban." path="/carte-menus" />
+      <SeoHead title="Carte & menus · Le Jardin de Pauline" description="Découvrez les assiettes, suggestions et formules du Jardin de Pauline à Montauban." path="/menus" />
       <SiteShell>
         <div className="carte-page">
           <section className="carte-hero">
@@ -82,7 +82,7 @@ export default function MenusPage() {
                 <p className="carte-hero__description home-hero__lead">Des assiettes gourmandes, créatives et de saison, à savourer sur place ou à emporter. Notre carte évolue au gré des produits frais et de nos inspirations.</p>
                 <div className="home-actions">
                   <Link className="btn" href="/reservation">Réserver une table <span>↗</span></Link>
-                  <Link className="btn home-secondary-btn" href="/carte-menus">Découvrir la carte <span>→</span></Link>
+                  <Link className="btn home-secondary-btn" href="/menus">Découvrir la carte <span>→</span></Link>
                 </div>
               </div>
               <div ref={heroVisualReveal.ref} style={heroVisualReveal.style} className={`carte-hero__visual home-hero__visual carte-hero__visual--animated carte-hero__visual--carte ${heroVisualReveal.className}`} role="img" aria-label="Collage de pâtisseries et de douceurs maison">

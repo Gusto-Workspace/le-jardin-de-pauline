@@ -1,0 +1,247 @@
+/* Pauline: Playfair / DM Sans, sage, botanical ornaments and soft menu frames.
+   Text, borders and the original botanical image survive without backgrounds.
+   The readiness attribute also outranks the site's grouped-menu variants. */
+.gusto-print-mode[data-gusto-print-ready] {
+  display: none;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 9pt/1.5 "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+.gusto-print-mode[data-gusto-print-ready].gusto-print-preview { display: block; }
+.gusto-print-mode[data-gusto-print-ready] * {
+  box-sizing: border-box;
+  min-width: 0;
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.gusto-print-mode[data-gusto-print-ready] :is(h1, h2, h3, p) { margin: 0; max-width: none; }
+.gusto-print-mode[data-gusto-print-ready] :is(h1, h2) {
+  color: var(--green);
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
+}
+.gusto-print-mode[data-gusto-print-ready] p { white-space: pre-line; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-masthead { text-align: center; padding: 0 0 7mm; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-ornament {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4mm;
+  margin-bottom: 3mm;
+}
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-ornament span { width: 25mm; border-top: 0.25mm solid var(--terracotta); }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-ornament img { width: 11mm; height: 11mm; object-fit: contain; }
+.gusto-print-mode[data-gusto-print-ready] h1 { font-size: 29pt; line-height: 1.15; letter-spacing: -0.04em; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-masthead > p {
+  margin-top: 2mm;
+  color: var(--green);
+  font: 400 17pt/1.3 "Playfair Display", Georgia, serif;
+}
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-masthead > p em { color: #9a6352; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-category {
+  display: grid;
+  grid-template-columns: minmax(0, 0.27fr) minmax(0, 0.73fr);
+  align-items: start;
+  gap: 6mm;
+  margin: 0 0 4mm;
+  padding: 5mm;
+  border-top: 0.25mm solid #b87966;
+  background: var(--paper);
+}
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-category:nth-of-type(even) { background: #f1ebe3; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-category-heading h2 {
+  font-size: 23pt;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-category-heading p {
+  margin-top: 3mm;
+  color: #8e6252;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-dishes { min-width: 0; }
+.gusto-print-mode[data-gusto-print-ready] .carte-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4mm;
+  padding: 2.3mm 0;
+  border-bottom: 0.2mm solid #d4bcae;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-dish:first-child { padding-top: 0; }
+.gusto-print-mode[data-gusto-print-ready] .carte-dish:last-child { border-bottom: 0; padding-bottom: 0; }
+.gusto-print-mode[data-gusto-print-ready] :is(.carte-dish h3, .carte-dishes__sub > h3) {
+  color: var(--green);
+  font: 600 8.5pt/1.4 "DM Sans", sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-dish h3 small { font-size: 7pt; }
+.gusto-print-mode[data-gusto-print-ready] .carte-dish p {
+  margin-top: 1mm;
+  color: #526250;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-dish .carte-dish__subtitle { margin-top: 0.5mm !important; font-size: 8pt !important; }
+.gusto-print-mode[data-gusto-print-ready] .carte-dish > strong {
+  color: var(--green);
+  font: 600 9pt/1.4 "DM Sans", sans-serif;
+  white-space: nowrap;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-dishes__sub { padding-top: 4mm; }
+.gusto-print-mode[data-gusto-print-ready] .carte-dishes__sub > h3 { color: #9a6352; margin-bottom: 3mm; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-menus-heading {
+  margin: 0 0 7mm;
+  text-align: center;
+  font-size: 30pt;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-menus-heading em { color: #9a6352; }
+.gusto-print-mode[data-gusto-print-ready] .carte-extra-menu {
+  display: block;
+  margin: 0 0 6mm;
+  padding: 6mm 7mm;
+  border: 0.25mm solid #a0ac98;
+  border-radius: 5mm;
+  background: #fffdf8;
+  box-shadow: none;
+  break-inside: avoid;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-extra-menu--bambino { background: #f1ebe3; }
+.gusto-print-mode[data-gusto-print-ready] .carte-extra-menu__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5mm;
+  margin: 0 0 3mm;
+  padding: 0 0 3mm;
+  border-bottom: 0.25mm solid #d4bcae;
+  text-align: left;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-extra-menu__title h2 {
+  font: 400 23pt/1.15 "Playfair Display", Georgia, serif;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-extra-menu__title > strong {
+  flex: 0 0 auto;
+  color: var(--green);
+  font: 400 18pt/1.2 "Playfair Display", Georgia, serif;
+  white-space: nowrap;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-extra-menu > p {
+  margin: 0 0 4mm;
+  max-width: none;
+  color: #526250;
+  font: italic 10pt/1.5 "Playfair Display", Georgia, serif;
+  text-align: left;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-groups { display: block; margin: 0; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group {
+  display: grid;
+  grid-template-columns: 8mm minmax(0, 1fr);
+  align-items: start;
+  gap: 3mm;
+  padding: 3mm 0;
+  border: 0;
+  border-bottom: 0.2mm solid #d4bcae;
+  border-radius: 0;
+  background: none;
+  break-inside: avoid;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group:first-child { padding-top: 0; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group:last-child { padding-bottom: 0; border-bottom: 0; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__number {
+  display: grid;
+  place-items: center;
+  align-self: start;
+  width: 7mm;
+  height: 7mm;
+  border: 0.2mm solid #a0ac98;
+  border-radius: 50%;
+  background: #e9e9df;
+  color: var(--green);
+  font: 400 10pt/1 "Playfair Display", Georgia, serif;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__number > span { height: auto; line-height: 1; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__content { text-align: left; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4mm;
+  padding: 0;
+  text-align: left;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__title h3 {
+  color: var(--green);
+  font: 600 8.5pt/1.4 "DM Sans", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__title strong { color: var(--green); font-size: 9pt; white-space: nowrap; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-group__content > p:not(.carte-menu-dish, .carte-menu-dish__or) { margin-top: 1mm; color: #526250; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-dish {
+  max-width: none;
+  margin: 2mm 0 0;
+  padding: 0;
+  color: #526250;
+  font: 400 9.5pt/1.45 "DM Sans", sans-serif;
+  text-align: left;
+}
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-dish + .carte-menu-dish { margin-top: 2mm; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-dish small { display: block; margin-top: 1mm; color: #526250; font-size: 8.5pt; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-dish .carte-menu-dish__subtitle { margin-top: 0.5mm !important; font-size: 8pt !important; }
+.gusto-print-mode[data-gusto-print-ready] .carte-menu-dish__or { margin: 1mm 0; color: #9a6352; font: italic 10pt/1.2 "Playfair Display", Georgia, serif; }
+.gusto-print-mode[data-gusto-print-ready] .gusto-print-toolbar { margin-bottom: 6mm; text-align: center; }
+.gusto-print-mode[data-gusto-print-ready] button { padding: 2mm 5mm; border: 1px solid var(--green); border-radius: 2mm; color: var(--green); background: none; }
+.gusto-print-mode[data-gusto-print-ready] button:disabled { opacity: 0.5; }
+@media screen {
+  .gusto-print-mode[data-gusto-print-ready].gusto-print-preview {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 24px auto;
+    padding: 12mm 13mm 17mm;
+    box-shadow: 0 2px 20px #0002;
+  }
+}
+@media print {
+  @page gusto-pauline {
+    size: A4 portrait;
+    margin: 12mm 13mm 17mm;
+    @bottom-left { content: "LE JARDIN DE PAULINE · CARTE & MENUS"; color: #687c67; font: 7pt "DM Sans", sans-serif; letter-spacing: 0.08em; }
+    @bottom-right { content: counter(page); color: #687c67; font: 10pt "Playfair Display", Georgia, serif; }
+  }
+  html:has(.gusto-print-mode[data-gusto-print-ready]), body:has(.gusto-print-mode[data-gusto-print-ready]) {
+    page: gusto-pauline;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: var(--paper);
+  }
+  #__next:has(> .gusto-print-mode[data-gusto-print-ready]) > :not(.gusto-print-mode[data-gusto-print-ready]) { display: none !important; }
+  .gusto-print-mode[data-gusto-print-ready] { display: block !important; page: gusto-pauline; }
+  .gusto-print-mode[data-gusto-print-ready] [data-gusto-no-print] { display: none !important; }
+  .gusto-print-mode[data-gusto-print-ready] .gusto-print-new-page { break-before: page; }
+  .gusto-print-mode[data-gusto-print-ready] :is(h1, h2, h3, .gusto-print-masthead, .gusto-print-menus-heading, .carte-extra-menu__title, .carte-menu-group__title) { break-after: avoid; }
+  .gusto-print-mode[data-gusto-print-ready] :is(.gusto-print-masthead, .carte-dish, .carte-menu-dish, .carte-menu-group__title) { break-inside: avoid; }
+  .gusto-print-mode[data-gusto-print-ready] :is(.carte-menu-dish__or, .gusto-print-category-heading > p) { break-before: avoid; break-after: avoid; }
+  .gusto-print-mode[data-gusto-print-ready] .carte-menu-group__content > p:not(.carte-menu-dish) { break-after: avoid; }
+  .gusto-print-mode[data-gusto-print-ready] p { orphans: 3; widows: 3; }
+}

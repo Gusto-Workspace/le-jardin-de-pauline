@@ -8,6 +8,7 @@ import { HomeBand, HomeDoor } from "@/components/home-banners.component";
 import { GlobalContext } from "@/contexts/global.context";
 import { formatPrice, getAddress, getDishSections, getHours, getMenus } from "@/utils/restaurant";
 import SeoHead from "@/components/seo-head.component";
+import GustoPrint, { useGustoPrintMode } from "@/components/gusto-print.component";
 
 const featuredCategories = [
   {
@@ -47,6 +48,7 @@ export default function MenusPage() {
   const restaurant = restaurantContext?.restaurantData;
   const sections = getDishSections(restaurant);
   const menus = getMenus(restaurant);
+  const { printMode, autoPrint } = useGustoPrintMode();
 
   const matchedCategories = featuredCategories.map((definition) => ({
     ...definition,
@@ -65,8 +67,22 @@ export default function MenusPage() {
   const featuredMenus = new Set([brunchMenu, miniBossMenu].filter(Boolean));
   const otherMenus = menus.filter((menu) => !featuredMenus.has(menu));
 
+  const printedCard = <GustoPrint printMode={printMode} autoPrint={autoPrint} loading={restaurantContext.dataLoading} error={restaurantContext.dataError} hasContent={Boolean(restaurant && (sections.length || menus.length))} title="Le Jardin de Pauline">
+    {sections.map((section) => <section className="gusto-print-category" key={section.id}>
+      <div className="gusto-print-category-heading"><h2>{section.name}</h2>
+      {section.description && <p>{section.description}</p>}</div>
+      <DishList section={section} />
+    </section>)}
+    {menus.length > 0 && <section className={`gusto-print-menus${sections.length ? " gusto-print-new-page" : ""}`}>
+      <h2 className="gusto-print-menus-heading">Nos <em>menus</em></h2>
+      {menus.map((menu, index) => <MenuOffer key={menu._id || index} menu={menu} index={index} printMode />)}
+    </section>}
+  </GustoPrint>;
+  if (printMode) return printedCard;
+
   return (
     <>
+      {printedCard}
       <SeoHead title="Carte & menus · Le Jardin de Pauline" description="Découvrez les assiettes, suggestions et formules du Jardin de Pauline à Montauban." path="/menus" />
       <SiteShell>
         <div className="carte-page">
@@ -209,7 +225,7 @@ function DishRow({ item }) {
   );
 }
 
-function MenuGroups({ menu, section, numbered = false, showAlternatives = false }) {
+function MenuGroups({ menu, section, numbered = false, showAlternatives = false, printMode = false }) {
   const groups = getMenuGroups(menu);
   if (groups.length) {
     return <div className={`carte-menu-groups ${numbered ? "carte-menu-groups--numbered" : ""}`}>
@@ -222,8 +238,10 @@ function MenuGroups({ menu, section, numbered = false, showAlternatives = false 
               <h3>{group.categoryName || (group.categories || []).join(" + ") || `Étape ${index + 1}`}</h3>
               {formatPrice(group.price) ? <strong>{formatPrice(group.price)}</strong> : null}
             </div>
+            {printMode && group.description ? <p>{group.description}</p> : null}
             {dishes.map((dish, dishIndex) => <Fragment key={dish?._id || dishIndex}>
               <MenuDish dish={dish} />
+              {printMode && menu?.type === "custom" && dishIndex < dishes.length - 1 ? <p className="carte-menu-dish__or">{(group.relations?.[dishIndex] || group.relation) === "and" ? "et" : "ou"}</p> : null}
               {showAlternatives && dishIndex < dishes.length - 1 ? <span className="carte-menu-dish__or">ou</span> : null}
             </Fragment>)}
           </div>
@@ -231,6 +249,7 @@ function MenuGroups({ menu, section, numbered = false, showAlternatives = false 
       })}
     </div>;
   }
+  if (printMode && menu?.dishes?.length) return menu.dishes.map((dish, index) => <MenuDish key={dish?._id || index} dish={dish} />);
   return section ? <DishList section={section} /> : null;
 }
 
@@ -298,14 +317,14 @@ function MiniBossFeature({ menu, section }) {
   );
 }
 
-function MenuOffer({ menu, index }) {
+function MenuOffer({ menu, index, printMode = false }) {
   const hasDishGroups = getMenuGroups(menu).length > 0;
   const isLunchOptions = hasDishGroups && /formule du midi/.test(normalize(menu.name));
   const isBambino = /bambino/.test(normalize(menu.name));
 
   return (
     <article className={`carte-extra-menu ${hasDishGroups ? "carte-extra-menu--grouped" : ""} ${isLunchOptions ? "carte-extra-menu--lunch-options" : ""} ${isBambino ? "carte-extra-menu--bambino" : ""}`}>
-      {isLunchOptions ? (
+      {isLunchOptions && !printMode ? (
         <>
           <div className="carte-extra-menu__intro">
             <p className="eyebrow">Découvrez</p>
@@ -318,7 +337,7 @@ function MenuOffer({ menu, index }) {
         <>
           <div className="carte-extra-menu__title"><h2>{menu.name || `Menu ${index + 1}`}</h2>{formatPrice(menu.price) ? <strong>{formatPrice(menu.price)}</strong> : null}</div>
           {menu.description ? <p>{menu.description}</p> : null}
-          <MenuGroups menu={menu} />
+          <MenuGroups menu={menu} printMode={printMode} numbered={printMode} />
         </>
       )}
     </article>

@@ -1,0 +1,100 @@
+{
+  "@next/eslint-plugin-next": [
+    {
+      "node": "node_modules/@next/eslint-plugin-next",
+      "chain": [
+        "eslint-config-next@14.2.35",
+        "@next/eslint-plugin-next@14.2.35"
+      ],
+      "production": false
+    }
+  ],
+  "eslint-config-next": [
+    {
+      "node": "node_modules/eslint-config-next",
+      "chain": [
+        "eslint-config-next@14.2.35"
+      ],
+      "production": false
+    }
+  ],
+  "follow-redirects": [
+    {
+      "node": "node_modules/follow-redirects",
+      "chain": [
+        "axios@1.20.0",
+        "follow-redirects@1.16.0"
+      ],
+      "production": true
+    }
+  ],
+  "glob": [
+    {
+      "node": "node_modules/glob",
+      "chain": [
+        "eslint-config-next@14.2.35",
+        "@next/eslint-plugin-next@14.2.35",
+        "glob@10.3.10"
+      ],
+      "production": false
+    }
+  ],
+  "next": [
+    {
+      "node": "node_modules/next",
+      "chain": [
+        "next@14.2.35"
+      ],
+      "production": true
+    }
+  ],
+  "postcss": [
+    {
+      "node": "node_modules/next/node_modules/postcss",
+      "chain": [
+        "next@14.2.35",
+        "postcss@8.4.31"
+      ],
+      "production": true
+    }
+  ],
+  "postcss-nested": [
+    {
+      "node": "node_modules/postcss-nested",
+      "chain": [
+        "tailwindcss@3.4.19",
+        "postcss-nested@6.2.0"
+      ],
+      "production": false
+    }
+  ],
+  "postcss-selector-parser": [
+    {
+      "node": "node_modules/postcss-selector-parser",
+      "chain": [
+        "tailwindcss@3.4.19",
+        "postcss-selector-parser@6.1.4"
+      ],
+      "production": false
+    }
+  ],
+  "source-map-js": [
+    {
+      "node": "node_modules/source-map-js",
+      "chain": [
+        "postcss@8.5.28",
+        "source-map-js@1.2.1"
+      ],
+      "production": true
+    }
+  ],
+  "tailwindcss": [
+    {
+      "node": "node_modules/tailwindcss",
+      "chain": [
+        "tailwindcss@3.4.19"
+      ],
+      "production": false
+    }
+  ]
+}

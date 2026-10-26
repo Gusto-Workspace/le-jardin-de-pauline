@@ -1,6 +1,7 @@
 import "@/styles/tailwind.css";
 import "react-calendar/dist/Calendar.css";
 import "@/styles/site.css";
+import "@/styles/gusto-print.css";
 import { useEffect } from "react";
 import { useRouter } from "next/router";
 import { GlobalProvider } from "@/contexts/global.context";

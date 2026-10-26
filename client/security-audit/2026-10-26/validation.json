@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-26",
+  "node": "24.22.1",
+  "npm": "11.19.1",
+  "npm_ci": "passed",
+  "npm_ls_all": "passed",
+  "production_build": "passed",
+  "lockfile_sha256": "1acdb7a8577bca9caab3f0f98a7fad40bc840b73315be518fc68cafd04376958",
+  "existing_tests": "No existing test script",
+  "source_changes_by_audit": "package.json and package-lock.json only; source and configuration preserved",
+  "browser": "Chrome desktop 1440px and mobile 390px, simulated API; see browser-checks.json",
+  "real_stripe_and_3ds": "not tested",
+  "safari_firefox": "not tested",
+  "remaining_audit_package": "next@14.2.35",
+  "remaining_provider_confirmation": "GHSA-2464-fhr4-w9xw: fixed native library in Vercel managed Image Optimization service must be confirmed"
+}

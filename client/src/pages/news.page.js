@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo.component";
 import Link from "next/link";
 import { ArrowRight, X } from "lucide-react";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";

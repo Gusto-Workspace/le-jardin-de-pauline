@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo.component";
 import { Instagram as InstagramIcon } from "lucide-react";
 import { useContext } from "react";
 import SiteShell from "@/components/site-shell.component";

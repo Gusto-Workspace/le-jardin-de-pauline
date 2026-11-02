@@ -1861,7 +1861,7 @@ p {
   padding: 70px 24px;
   background:
     linear-gradient(#faf8f2e8, #faf8f2e8),
-    url("/img/home/hero.webp") center/cover;
+    url("/img/home/hero-1600.webp") center/cover;
 }
 .flow-panel {
   max-width: 670px;
@@ -6927,7 +6927,7 @@ body:has(.home-redesign) .footer {
   background:
     linear-gradient(rgb(250 248 242 / 0.88), rgb(250 248 242 / 0.88)),
     radial-gradient(ellipse at 85% 80%, rgb(184 121 102 / 0.13), transparent 38%),
-    url("/img/home/hero.webp") center/cover;
+    url("/img/home/hero-1600.webp") center/cover;
 }
 
 .flow-panel {

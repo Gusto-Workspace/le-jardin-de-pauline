@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo.component";
 import Link from "next/link";
 import { useContext } from "react";
 import SiteShell from "@/components/site-shell.component";

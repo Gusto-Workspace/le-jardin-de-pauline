@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo.component";
 import Link from "next/link";
 import { Fragment, useContext } from "react";
 import { Clock3, MapPin, Phone } from "lucide-react";

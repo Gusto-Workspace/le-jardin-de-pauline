@@ -14,8 +14,7 @@ export function stripNewsHtml(value) {
 
 export function getVisibleNews(restaurant) {
   return [...(Array.isArray(restaurant?.news) ? restaurant.news : [])]
-    .filter((item) => item?.visible !== false)
-    .sort((a, b) => (new Date(b?.published_at).getTime() || 0) - (new Date(a?.published_at).getTime() || 0));
+    .filter((item) => item?.visible !== false);
 }
 
 export function hasVisibleNews(restaurant) {

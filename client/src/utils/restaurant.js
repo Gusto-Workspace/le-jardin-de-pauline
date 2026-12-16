@@ -87,10 +87,6 @@ function mapItem(item) {
   };
 }
 
-export function getMenus(restaurant) {
-  return (restaurant?.menus || []).filter((menu) => menu?.visible !== false);
-}
-
 export function getDrinkSections(restaurant) {
   return (restaurant?.drink_categories || [])
     .filter((category) => category?.visible !== false)

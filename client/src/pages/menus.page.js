@@ -1,3 +1,4 @@
+import usePublicMenus from "@/contexts/use-public-menus";
 import Image from "@/components/photo.component";
 import Link from "next/link";
 import { Fragment, useContext } from "react";
@@ -6,7 +7,7 @@ import SiteShell from "@/components/site-shell.component";
 import { ApiState, Reveal, useScrollReveal } from "@/components/shared.component";
 import { HomeBand, HomeDoor } from "@/components/home-banners.component";
 import { GlobalContext } from "@/contexts/global.context";
-import { formatPrice, getAddress, getDishSections, getHours, getMenus } from "@/utils/restaurant";
+import { getAddress, getDishSections, getHours } from "@/utils/restaurant";
 import SeoHead from "@/components/seo-head.component";
 import GustoPrint, { useGustoPrintMode } from "@/components/gusto-print.component";
 
@@ -36,38 +37,25 @@ function normalize(value) {
     .toLowerCase();
 }
 
-function getMenuGroups(menu) {
-  if (!menu) return [];
-  return menu.type === "custom" ? (menu.customGroups || []) : (menu.combinations || []);
-}
-
 export default function MenusPage() {
   const { restaurantContext } = useContext(GlobalContext);
   const heroCopyReveal = useScrollReveal({ delay: 40, threshold: 0.05 });
   const heroVisualReveal = useScrollReveal({ delay: 160, threshold: 0.05 });
   const restaurant = restaurantContext?.restaurantData;
   const sections = getDishSections(restaurant);
-  const menus = getMenus(restaurant);
+  const { menus, loading: menusLoading, error: menusError } = usePublicMenus();
   const { printMode, autoPrint } = useGustoPrintMode();
 
   const matchedCategories = featuredCategories.map((definition) => ({
     ...definition,
     section: sections.find((section) => definition.matches(normalize(section.name))),
   }));
-  const brunchMenu = menus.find((menu) => /brunch/.test(normalize(menu.name)));
-  const miniBossMenu = menus.find((menu) => /mini\s*boss|menu enfant/.test(normalize(menu.name)));
-  const brunchSection = sections.find((section) => /brunch/.test(normalize(section.name)));
-  const miniBossSection = sections.find((section) => /mini\s*boss|menu enfant/.test(normalize(section.name)));
   const featuredIds = new Set([
     ...matchedCategories.map(({ section }) => section?.id),
-    brunchSection?.id,
-    miniBossSection?.id,
   ].filter(Boolean));
   const extraSections = sections.filter((section) => !featuredIds.has(section.id));
-  const featuredMenus = new Set([brunchMenu, miniBossMenu].filter(Boolean));
-  const otherMenus = menus.filter((menu) => !featuredMenus.has(menu));
 
-  const printedCard = <GustoPrint printMode={printMode} autoPrint={autoPrint} loading={restaurantContext.dataLoading} error={restaurantContext.dataError} hasContent={Boolean(restaurant && (sections.length || menus.length))} title="Le Jardin de Pauline">
+  const printedCard = <GustoPrint printMode={printMode} autoPrint={autoPrint} loading={restaurantContext.dataLoading || menusLoading} error={restaurantContext.dataError || menusError} hasContent={Boolean(restaurant && (sections.length || menus.length))} title="Le Jardin de Pauline">
     {sections.map((section) => <section className="gusto-print-category" key={section.id}>
       <div className="gusto-print-category-heading"><h2>{section.name}</h2>
       {section.description && <p>{section.description}</p>}</div>
@@ -75,7 +63,7 @@ export default function MenusPage() {
     </section>)}
     {menus.length > 0 && <section className={`gusto-print-menus${sections.length ? " gusto-print-new-page" : ""}`}>
       <h2 className="gusto-print-menus-heading">Nos <em>menus</em></h2>
-      {menus.map((menu, index) => <MenuOffer key={menu._id || index} menu={menu} index={index} printMode />)}
+      {menus.map((menu, index) => <MenuOffer key={menu.id} menu={menu} index={index} printMode />)}
     </section>}
   </GustoPrint>;
   if (printMode) return printedCard;
@@ -117,20 +105,18 @@ export default function MenusPage() {
 
           <HomeBand />
 
-          <ApiState loading={restaurantContext.dataLoading} error={restaurantContext.dataError} empty={!sections.length && !menus.length}>
+          {menusError && <p className="mx-auto my-6 max-w-prose text-center" role="status">Les menus sont temporairement indisponibles.</p>}
+          <ApiState loading={restaurantContext.dataLoading} error={restaurantContext.dataError} empty={!menusLoading && !menusError && !sections.length && !menus.length}>
             <div className="carte-categories">
               {matchedCategories.map(({ section, ...category }, index) => section ? (
                 <DishCategory key={section.id} section={section} category={category} index={index} />
               ) : null)}
 
-              {(brunchMenu || brunchSection) ? <BrunchFeature menu={brunchMenu} section={brunchSection} /> : null}
-              {(miniBossMenu || miniBossSection) ? <MiniBossFeature menu={miniBossMenu} section={miniBossSection} /> : null}
-
               {extraSections.map((section, index) => (
                 <ExtraDishCategory key={section.id} section={section} index={index} />
               ))}
 
-              {otherMenus.length ? <>
+              {menus.length ? <>
                 <Reveal as="section" className="carte-quote-band" aria-label="L’esprit du Jardin de Pauline" threshold={0.08}>
                   <Image className="carte-quote-band__leaves" src="/img/home/craft-branch-b.webp" alt="" aria-hidden="true" width={1254} height={1254} sizes="(max-width: 800px) 220px, 370px" />
                   <div className="carte-quote-band__inner container">
@@ -151,7 +137,12 @@ export default function MenusPage() {
                     <h2>Nos menus</h2>
                     <p>Des formules de saison et des moments d’exception à partager tout au long de l’année.</p>
                   </div>
-                  {otherMenus.map((menu, index) => <MenuOffer key={menu._id || index} menu={menu} index={index} />)}
+                  {menus.map((menu, index) => {
+                    const title = normalize(menu.title);
+                    if (/brunch/.test(title)) return <BrunchFeature key={menu.id} menu={menu} />;
+                    if (/mini\s*boss|menu enfant/.test(title)) return <MiniBossFeature key={menu.id} menu={menu} />;
+                    return <MenuOffer key={menu.id} menu={menu} index={index} />;
+                  })}
                 </section>
               </> : null}
             </div>
@@ -225,39 +216,32 @@ function DishRow({ item }) {
   );
 }
 
-function MenuGroups({ menu, section, numbered = false, showAlternatives = false, printMode = false }) {
-  const groups = getMenuGroups(menu);
-  if (groups.length) {
-    return <div className={`carte-menu-groups ${numbered ? "carte-menu-groups--numbered" : ""}`}>
-      {groups.map((group, index) => {
-        const dishes = group.dishes || [];
-        return <div className={`carte-menu-group ${dishes.length ? "" : "carte-menu-group--title-only"}`} key={group._id || index}>
-          {numbered ? <span className="carte-menu-group__number" aria-hidden="true"><span>{index + 1}</span></span> : null}
-          <div className="carte-menu-group__content">
-            <div className="carte-menu-group__title">
-              <h3>{group.categoryName || (group.categories || []).join(" + ") || `Étape ${index + 1}`}</h3>
-              {formatPrice(group.price) ? <strong>{formatPrice(group.price)}</strong> : null}
-            </div>
-            {printMode && group.description ? <p>{group.description}</p> : null}
-            {dishes.map((dish, dishIndex) => <Fragment key={dish?._id || dishIndex}>
-              <MenuDish dish={dish} />
-              {printMode && menu?.type === "custom" && dishIndex < dishes.length - 1 ? <p className="carte-menu-dish__or">{(group.relations?.[dishIndex] || group.relation) === "and" ? "et" : "ou"}</p> : null}
-              {showAlternatives && dishIndex < dishes.length - 1 ? <span className="carte-menu-dish__or">ou</span> : null}
-            </Fragment>)}
-          </div>
-        </div>;
-      })}
-    </div>;
-  }
-  if (printMode && menu?.dishes?.length) return menu.dishes.map((dish, index) => <MenuDish key={dish?._id || index} dish={dish} />);
-  return section ? <DishList section={section} /> : null;
-}
+function MenuGroups({ menu, numbered = false }) {
+  if (!menu.blocks.length) return null;
 
-function MenuDish({ dish }) {
-  const name = typeof dish === "string" ? dish : (dish?.name || "");
-  const description = typeof dish === "object" ? String(dish?.description || "").trim() : "";
-  const { title, subtitle } = splitDishName(name);
-  return <p className="carte-menu-dish">{title}{subtitle ? <small className="carte-menu-dish__subtitle">{subtitle}</small> : null}{description ? <small>{description}</small> : null}</p>;
+  return <div className={`carte-menu-groups ${numbered ? "carte-menu-groups--numbered" : ""}`}>
+    {menu.blocks.map((block, index) => (
+      <div className={`carte-menu-group ${block.dishes.length ? "" : "carte-menu-group--title-only"}`} key={block.id}>
+        {numbered && <span className="carte-menu-group__number" aria-hidden="true"><span>{index + 1}</span></span>}
+        <div className="carte-menu-group__content">
+          <div className="carte-menu-group__title">
+            <h3>{block.title}</h3>
+            {block.price && <strong>{block.price}</strong>}
+          </div>
+          {block.description && <p style={{ whiteSpace: "pre-line" }}>{block.description}</p>}
+          {block.dishes.map((dish) => (
+            <div key={dish.id} data-print-dish>
+              {dish.separatorBefore && <p className="carte-menu-dish__or">{dish.separatorBefore}</p>}
+              <p className="carte-menu-dish" style={{ whiteSpace: "pre-line" }}>
+                {dish.name}{dish.supplement && <small> (+{dish.supplement})</small>}
+                {dish.description && <small>{dish.description}</small>}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>;
 }
 
 function splitDishName(name) {
@@ -265,15 +249,15 @@ function splitDishName(name) {
   return { title: title.trim(), subtitle: subtitleParts.join(":").trim() };
 }
 
-function BrunchFeature({ menu, section }) {
+function BrunchFeature({ menu }) {
   return (
     <Reveal as="section" className="carte-brunch" threshold={0.08}>
       <div className="carte-brunch__inner">
         <div className="carte-brunch__intro">
           <p className="eyebrow">Notre formule signature</p>
-          <h2>Brunch</h2>
+          <h2>{menu.title}</h2>
           <p className="carte-brunch__tagline">Un moment gourmand<br />à partager sans modération.</p>
-          {formatPrice(menu?.price) ? <strong className="carte-brunch__price">{formatPrice(menu.price)}</strong> : null}
+          {menu.price ? <strong className="carte-brunch__price">{menu.price}</strong> : null}
         </div>
         <div className="carte-brunch__photo">
           <Image src="/img/home/brunch.webp" alt="Brunch gourmand servi au Jardin de Pauline" width={2400} height={3600} sizes="(max-width: 800px) 78vw, 34vw" />
@@ -286,15 +270,14 @@ function BrunchFeature({ menu, section }) {
               .filter(Boolean)
               .map((line, index) => <span className="carte-brunch__description-line" key={index}>{line}</span>)}
           </p>
-          <MenuGroups menu={menu} section={section} numbered />
-          {menu && getMenuGroups(menu).length && section ? <div className="carte-brunch__extra-dishes"><DishList section={section} /></div> : null}
+          <MenuGroups menu={menu} numbered />
         </div>
       </div>
     </Reveal>
   );
 }
 
-function MiniBossFeature({ menu, section }) {
+function MiniBossFeature({ menu }) {
   return (
     <Reveal as="section" className="carte-mini-boss" threshold={0.08}>
       <div className="carte-mini-boss__inner container">
@@ -303,11 +286,11 @@ function MiniBossFeature({ menu, section }) {
         </div>
         <div className="carte-mini-boss__intro">
           <p className="eyebrow">Pour les petits gourmands</p>
-          <h2>Mini Boss</h2>
+          <h2>{menu.title}</h2>
           <p className="carte-mini-boss__tagline">Enfant de moins de 10 ans</p>
-          {formatPrice(menu?.price) ? <strong className="carte-mini-boss__price">{formatPrice(menu.price)}</strong> : null}
-          {section ? <DishList section={section} showAlternatives /> : null}
-          {menu ? <MenuGroups menu={menu} showAlternatives /> : null}
+          {menu.price ? <strong className="carte-mini-boss__price">{menu.price}</strong> : null}
+          {menu.description && <p style={{ whiteSpace: "pre-line" }}>{menu.description}</p>}
+          <MenuGroups menu={menu} />
         </div>
         <aside className="carte-mini-boss__aside">
           <p>Les grandes gourmandises commencent aussi dès le plus jeune âge&nbsp;!</p>
@@ -318,9 +301,9 @@ function MiniBossFeature({ menu, section }) {
 }
 
 function MenuOffer({ menu, index, printMode = false }) {
-  const hasDishGroups = getMenuGroups(menu).length > 0;
-  const isLunchOptions = hasDishGroups && /formule du midi/.test(normalize(menu.name));
-  const isBambino = /bambino/.test(normalize(menu.name));
+  const hasDishGroups = menu.blocks.length > 0;
+  const isLunchOptions = hasDishGroups && /formule du midi/.test(normalize(menu.title));
+  const isBambino = /bambino/.test(normalize(menu.title));
 
   return (
     <article className={`carte-extra-menu ${hasDishGroups ? "carte-extra-menu--grouped" : ""} ${isLunchOptions ? "carte-extra-menu--lunch-options" : ""} ${isBambino ? "carte-extra-menu--bambino" : ""}`}>
@@ -328,16 +311,16 @@ function MenuOffer({ menu, index, printMode = false }) {
         <>
           <div className="carte-extra-menu__intro">
             <p className="eyebrow">Découvrez</p>
-            <h2>{menu.name}</h2>
-            <p>Une cuisine de saison, simple et raffinée, pour une pause gourmande en semaine.</p>
+            <h2>{menu.title}</h2>
+            {menu.description && <p style={{ whiteSpace: "pre-line" }}>{menu.description}</p>}
           </div>
           <MenuGroups menu={menu} numbered />
         </>
       ) : (
         <>
-          <div className="carte-extra-menu__title"><h2>{menu.name || `Menu ${index + 1}`}</h2>{formatPrice(menu.price) ? <strong>{formatPrice(menu.price)}</strong> : null}</div>
-          {menu.description ? <p>{menu.description}</p> : null}
-          <MenuGroups menu={menu} printMode={printMode} numbered={printMode} />
+          <div className="carte-extra-menu__title"><h2>{menu.title || `Menu ${index + 1}`}</h2>{menu.price ? <strong>{menu.price}</strong> : null}</div>
+          {menu.description ? <p style={{ whiteSpace: "pre-line" }}>{menu.description}</p> : null}
+          <MenuGroups menu={menu} numbered={printMode} />
         </>
       )}
     </article>

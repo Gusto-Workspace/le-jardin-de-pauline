@@ -6174,6 +6174,21 @@ body:has(.home-redesign) .footer-bottom {
   }
 }
 
+@media screen {
+  .carte-menu-groups .carte-menu-group .carte-menu-group__title--formula {
+    justify-content: space-between;
+    text-align: left;
+  }
+  .carte-menu-groups .carte-menu-group .carte-menu-group__title--formula h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .carte-menu-group__title--formula strong {
+    flex-shrink: 0;
+  }
+}
+
 /* Décors et mouvements propres à la page d'accueil. */
 .carte-hero__copy.reveal,
 .carte-hero__visual--animated.reveal {

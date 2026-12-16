@@ -216,7 +216,7 @@ function DishRow({ item }) {
   );
 }
 
-function MenuGroups({ menu, numbered = false }) {
+function MenuGroups({ menu, numbered = false, printMode = false }) {
   if (!menu.blocks.length) return null;
 
   return <div className={`carte-menu-groups ${numbered ? "carte-menu-groups--numbered" : ""}`}>
@@ -224,7 +224,7 @@ function MenuGroups({ menu, numbered = false }) {
       <div className={`carte-menu-group ${block.dishes.length ? "" : "carte-menu-group--title-only"}`} key={block.id}>
         {numbered && <span className="carte-menu-group__number" aria-hidden="true"><span>{index + 1}</span></span>}
         <div className="carte-menu-group__content">
-          <div className="carte-menu-group__title">
+          <div className={`carte-menu-group__title${block.price && !printMode ? " carte-menu-group__title--formula" : ""}`}>
             <h3>{block.title}</h3>
             {block.price && <strong>{block.price}</strong>}
           </div>
@@ -320,7 +320,7 @@ function MenuOffer({ menu, index, printMode = false }) {
         <>
           <div className="carte-extra-menu__title"><h2>{menu.title || `Menu ${index + 1}`}</h2>{menu.price ? <strong>{menu.price}</strong> : null}</div>
           {menu.description ? <p style={{ whiteSpace: "pre-line" }}>{menu.description}</p> : null}
-          <MenuGroups menu={menu} numbered={printMode} />
+          <MenuGroups menu={menu} numbered={printMode} printMode={printMode} />
         </>
       )}
     </article>

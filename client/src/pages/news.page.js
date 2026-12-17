@@ -10,6 +10,15 @@ import { GlobalContext } from "@/contexts/global.context";
 import { formatNewsDate, getVisibleNews } from "@/utils/news";
 import SeoHead from "@/components/seo-head.component";
 
+function NewsImage({ item, sizes, fallbackAlt }) {
+  const src = item?.image || "/img/home/hero-detail.webp";
+
+  return <>
+    {item?.image && <Image className="news-image__backdrop" src={src} alt="" aria-hidden="true" fill sizes={sizes} unoptimized />}
+    <Image className={item?.image ? "news-image__foreground" : undefined} src={src} alt={item?.title || fallbackAlt} fill sizes={sizes} unoptimized />
+  </>;
+}
+
 export default function NewsPage() {
   const router = useRouter();
   const { restaurantContext } = useContext(GlobalContext);
@@ -74,7 +83,7 @@ export default function NewsPage() {
             const published = formatNewsDate(item?.published_at);
             return <Reveal as="article" className={`news-card${index === 0 ? " news-card--featured" : ""}`} key={item?._id || `${item?.title}-${index}`} delay={Math.min(index * 70, 280)} threshold={0.08}>
               <div className="news-card__image">
-                <Image src={item?.image || "/img/home/hero-detail.webp"} alt={item?.title ? `Illustration : ${item.title}` : "Une gourmandise du Jardin de Pauline"} fill sizes="(max-width: 800px) 100vw, 48vw" unoptimized loading="lazy" />
+                <NewsImage item={item} sizes="(max-width: 800px) 100vw, 48vw" fallbackAlt="Une gourmandise du Jardin de Pauline" />
               </div>
               <div className="news-card__copy">
                 <p className="eyebrow">Au fil des saisons</p>
@@ -101,7 +110,7 @@ export default function NewsPage() {
           <button type="button" className="news-modal__close" onClick={closeArticle} aria-label="Fermer l’article"><X size={24} strokeWidth={1.4} /></button>
           <p className="eyebrow">Le Jardin de Pauline · {formatNewsDate(selected.published_at) || "Actualité"}</p>
           <h2 id="news-modal-title">{selected.title}</h2>
-          <div className="news-modal__image"><Image src={selected.image || "/img/home/hero-detail.webp"} alt={selected.title || "Actualité du Jardin de Pauline"} fill sizes="(max-width: 800px) 100vw, 720px" unoptimized /></div>
+          <div className="news-modal__image"><NewsImage item={selected} sizes="(max-width: 800px) 100vw, 720px" fallbackAlt="Actualité du Jardin de Pauline" /></div>
           {selected.description ? <div className="news-modal__body news-richtext" dangerouslySetInnerHTML={{ __html: selected.description }} /> : null}
         </article>
       </div> : null}
